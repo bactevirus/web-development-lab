@@ -1,94 +1,265 @@
 <!DOCTYPE html>
 <html lang="mn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Тунгалаг — Ус цэвэршүүлэх, сэлбэг, засвар үйлчилгээ</title>
-<meta name="description" content="Гэр, оффисын ус цэвэршүүлэх систем, сэлбэг, суурилуулалт болон засварын үйлчилгээ.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tungalag.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#131b18">
+    <title>Тунгалаг — Ус цэвэршүүлэхийн премиум үйлчилгээ</title>
+    <meta name="description" content="Гэр, оффисын ус цэвэршүүлэгч, брэндийн шүүлтүүр солих, суурилуулалт, засвар үйлчилгээ.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Italiana&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="tungalag.css">
 </head>
 <body>
-<header class="site-header">
-<a class="logo" href="#" aria-label="Тунгалаг нүүр хуудас">тунгалаг<span>.</span></a>
-<button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Цэс нээх"><span></span><span></span></button>
-<nav id="mainNav" aria-label="Үндсэн цэс"><a href="#service">Үйлчилгээ</a><a href="#shop">Бүтээгдэхүүн</a><a href="#remind">Сануулагч</a><a href="#contact">Холбоо барих</a></nav>
-<button class="cartb" id="cb" type="button" aria-label="Сагс нээх">Сагс <span id="cn">0</span></button></header>
-
-<div class="al" id="al"><span id="alt"></span><a href="#remind">Харах</a><button id="alx" aria-label="Хаах">×</button></div>
-
-<section class="hero">
-<div class="hero-content">
-<p class="hero-kicker"><span></span> УСНЫ ЧАНАРТАНЬ АНХААРЧ БАЙНА</p>
-<h1><span>Ус чанартай</span><br><em>бол амьсгалтай.</em></h1>
-<p class="hero-copy">Гэртээ илүү цэвэр, илүү аюулгүй ус. Шүүлтүүр сонгох, суурилуулах, засварлах бүх процессыг танд тоодсон системээр.</p>
-<div class="hero-actions"><a class="btn" href="#shop"><span>Бүтээгдэхүүн үзэх</span><b>↗</b></a><a class="hero-secondary" href="#contact">Засвар захиалах <span>↓</span></a></div>
-</div>
-<div class="water-stage" aria-label="Цэвэр усны анимейшн">
-  <div class="water-orbit orbit-one"></div>
-  <div class="water-orbit orbit-two"></div>
-  <div class="water-glass">
-    <div class="glass-shine"></div>
-    <div class="water-fill" id="waterFill">
-      <div class="water-surface"><i></i><i></i></div>
-      <span class="bubble bubble-a"></span>
-      <span class="bubble bubble-b"></span>
-      <span class="bubble bubble-c"></span>
+    <div class="loading-screen" id="loadingScreen" aria-hidden="true">
+        <div class="loading-brand">тунгалаг<span>.</span></div>
+        <div class="loading-count"><b id="loadingCount">0</b><span>%</span></div>
     </div>
-    <span class="glass-mark">PURE / 01</span>
-  </div>
-  <div class="purity-card"><span>Усны цэвэршүүлэлт</span><strong id="purityValue">86%</strong><i><b id="purityBar"></b></i></div>
-</div>
-<div class="hero-caption"><span>ЦЭВЭР УСНЫ ШИЙДЭЛ · УЛААНБААТАР</span><a href="#service">Үйлчилгээг харах <b>↓</b></a></div>
-</section>
 
-<div class="trust-strip"><span>12+ жилийн туршлага</span><i></i><span>Гэр, оффист очиж үйлчилнэ</span><i></i><span>Улаанбаатар хот</span></div>
+    <header class="topbar">
+        <a class="brand" href="#" aria-label="Тунгалаг нүүр хуудас">тунгалаг<span>.</span></a>
+        <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="mainNavigation">
+            <span>Цэс</span>
+            <i><b></b><b></b></i>
+        </button>
+        <nav id="mainNavigation" aria-label="Үндсэн цэс">
+            <a href="#services"><i>/</i> Үйлчилгээ</a>
+            <a href="#systems"><i>/</i> Системүүд</a>
+            <a href="#replacement"><i>/</i> Шүүлтүүр солих</a>
+            <a href="#contact"><i>/</i> Холбоо барих</a>
+        </nav>
+        <a class="top-contact" href="#contact"><span>Захиалга өгөх</span><i>↗</i></a>
+    </header>
 
-<section class="service-section section-wrap" id="service"><div class="section-heading rv"><div><p class="eyebrow">ТАНД ХЭРЭГТЭЙ БҮХНИЙГ</p><h2>Нэг дороос.<br><em>Найдвартай.</em></h2></div><p>Бүтээгдэхүүн сонгохоос эхлээд суурилуулалт, цаашдын арчилгаа хүртэл бид тусална.</p></div>
-<div class="service-grid">
-<div class="sv"><b>01</b><svg viewBox="0 0 24 24"><path d="M12 2.5C9 8 5 11 5 15a7 7 0 0014 0c0-4-4-7-7-12.5z"/></svg><div><h3>Шүүлтүүр борлуулалт</h3><p>Гэр, оффис, үйлдвэрт тохирсон системүүд.</p></div></div>
-<div class="sv"><b>02</b><svg viewBox="0 0 24 24"><path d="M7 3h10l-1 5h-8zM8 8v11a2 2 0 002 2h4a2 2 0 002-2V8"/></svg><div><h3>Ундны ус шүүгч</h3><p>Ус уудаг сав, хуруу сав, крантын шүүгч.</p></div></div>
-<div class="sv"><b>03</b><svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="18" rx="2"/><path d="M8 9h8M8 14h8"/></svg><div><h3>Сэлбэг хэрэгсэл</h3><p>Картриж, мембран, UV чийдэн, насос.</p></div></div>
-<div class="sv"><b>04</b><svg viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 00-5 5L3 18l3 3 6.5-6.5a4 4 0 005-5l-3 3-2.5-.5-.5-2.5z"/></svg><div><h3>Засвар үйлчилгээ</h3><p>Оношилгоо, алдаа засвар — гэрт нь очиж.</p></div></div>
-<div class="sv"><b>05</b><svg viewBox="0 0 24 24"><path d="M6 17h12l-1.5-2V10a4.5 4.5 0 00-9 0v5zM10 20a2 2 0 004 0"/></svg><div><h3>Солих сануулга</h3><p>Шүүлтүүр солих хугацаанаас өмнө мэдэгдэнэ.</p></div></div>
-</div><a class="service-link" href="#contact">Үйлчилгээ захиалах <span>↗</span></a></section>
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-media"></div>
+            <div class="hero-shade"></div>
+            <div class="hero-index"><span>01</span><i></i><span>04</span></div>
+            <div class="hero-copy">
+                <p class="hero-label"><span>/</span> Усны цэвэршүүлэлтийн үйлчилгээ</p>
+                <h1>Цэвэр ус.<br><em>Итгэлтэй сонголт.</em></h1>
+            </div>
+            <div class="hero-detail">
+                <p>Нарийн мэргэжлийн оношилгоо, зөв систем сонголт, гэртээ очиж суурилуулалт, засвар үйлчилгээ.</p>
+                <a class="round-link" href="#systems"><span>Систем үзэх</span><i>↘</i></a>
+            </div>
+            <a class="hero-scroll" href="#intro"><span>Доош гүйлгэх</span><i>↓</i></a>
+        </section>
 
-<section class="shop-section section-wrap" id="shop"><div class="shop-head rv"><div><p class="eyebrow">ОНЦЛОХ БҮТЭЭГДЭХҮҮН</p><h2>Өөрт тохирохоо <em>олоорой.</em></h2></div><p>Систем, сэлбэгээ ангиллаар шүүж эсвэл нэрээр нь хайгаарай.</p></div>
-<div class="shop-tools"><label class="product-search"><span aria-hidden="true">⌕</span><input id="productSearch" type="search" placeholder="Бүтээгдэхүүн хайх..." aria-label="Бүтээгдэхүүн хайх"><kbd>Ctrl K</kbd></label><div class="tabs" id="tabs" aria-label="Бүтээгдэхүүний ангилал"><button class="on" data-c="all" aria-pressed="true">Бүгд</button><button data-c="home" aria-pressed="false">Гэрийн систем</button><button data-c="drink" aria-pressed="false">Ундны ус</button><button data-c="replacement" aria-pressed="false">Сэлбэг</button></div></div>
-<div class="grid" id="grid"></div></section>
+        <section class="intro" id="intro">
+            <p class="section-label"><span>/</span> Бидний хандлага</p>
+            <div class="intro-grid">
+                <h2>Жижиг нарийн<br>зүйл ч <em>түлхүүр.</em></h2>
+                <div class="intro-copy">
+                    <p>Усны найрлага газар хөдөө, айлын хэрэглээ, шүүлтүүрийн төрөл тус бүр өөр. Тиймээс бид стандарт шийдлээс өмнө таны усны тохиолдлыг ажиглана.</p>
+                    <div class="intro-metrics">
+                        <div><strong data-count="12">0</strong><span>жилийн туршлага</span></div>
+                        <div><strong data-count="480">0</strong><span>систем суурилуулсан</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-<section class="wrap rm" id="remind"><div class="rv"><p class="eyebrow">ШҮҮЛТҮҮР СОЛИХ САНУУЛАГЧ</p><h2>Бид <em>сануулна.</em></h2><p class="lead">Шүүлтүүр суулгасан огноогоо оруулаарай. Солих хугацаа дөхөхөд (жишээ нь 6 сарын дараа) өмнө нь хэдэн хоногийн өмнөөс анхааруулга өгнө.</p></div>
-<div class="rg"><form id="rf" class="rv">
-<label>ШҮҮЛТҮҮРИЙН НЭР</label><select id="rn"><option>Гэрийн үндсэн шүүлтүүр</option><option>Осмос ундны усны систем</option><option>Ус уудаг сав (картриж)</option><option>Крантын шүүгч</option><option>Нүүрсэн блок</option><option>Мембран / UV чийдэн</option></select>
-<label>СУУЛГАСАН ОГНОО</label><input type="date" id="rd" required>
-<label>СОЛИХ ХУГАЦАА</label><select id="rm"><option value="3">3 сар</option><option value="6" selected>6 сар</option><option value="9">9 сар</option><option value="12">12 сар</option></select>
-<label>ХЭДЭН ХОНОГИЙН ӨМНӨ САНУУЛАХ</label><select id="rb"><option>3</option><option selected>7</option><option>14</option><option>30</option></select>
-<button class="btn d" data-mag><span>Сануулга нэмэх ＋</span></button>
-<button type="button" class="ghost" id="nt">🔔 Хөтчийн мэдэгдэл асаах</button>
-<small class="note">Жишээ: 5 сар 25 хоногийн өмнөх огноо сонговол сануулга шууд гарна.</small></form>
-<div class="rl" id="rl"></div></div></section>
+        <section class="services" id="services">
+            <div class="services-heading">
+                <p class="section-label"><span>/</span> Таны усны шийдэл</p>
+                <h2>Бүхнийг<br><em>гүнзгий мэднэ.</em></h2>
+            </div>
+            <div class="service-list">
+                <article class="service-card" data-service="1">
+                    <div class="service-image" style="--image:url('https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=1200&q=88')"></div>
+                    <div class="service-meta"><span>01 / Оношилгоо</span><i>↗</i></div>
+                    <h3>Усны чанар шалгах</h3>
+                    <p>Цахилгаан дамжуулалт, хлор, ууссан хүнд металлын эрсдэлийг шалгаж системийг зөв сонгоно.</p>
+                </article>
+                <article class="service-card" data-service="2">
+                    <div class="service-image" style="--image:url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=88')"></div>
+                    <div class="service-meta"><span>02 / Систем сонголт</span><i>↗</i></div>
+                    <h3>Гэрт тохирох шийдэл</h3>
+                    <p>Гэрийн суурь усны хэмжээ, өрөөний байрлал, хэрэглээний зан үйлд нийцсэн системийг саналлана.</p>
+                </article>
+                <article class="service-card" data-service="3">
+                    <div class="service-image" style="--image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1200&q=88')"></div>
+                    <div class="service-meta"><span>03 / Суулгалт</span><i>↗</i></div>
+                    <h3>Гэрт очиж суурилуулах</h3>
+                    <p>Системээ цэвэр, найдвартай суурилуулж туршилт, хэрэглэгчийн зааврыг танд биечлэн өгнө.</p>
+                </article>
+            </div>
+        </section>
 
-<section class="process-section section-wrap" id="how"><div class="section-heading rv"><div><p class="eyebrow">УСНЫ ЦЭВЭРШҮҮЛЭЛТ</p><h2>Дөрвөн шат.<br><em>Нэг үр дүн.</em></h2></div><p>Шат бүр өөрийн үүрэгтэй. Таны усны онцлогт тохируулан системийг сонгоно.</p></div><div class="process-grid">
-<article><span>01</span><h3>Тунгаах</h3><p>Элс, зэв зэрэг том ширхэглэгийг эхний шатанд шүүнэ.</p></article>
-<article><span>02</span><h3>Нүүрсэн шүүлт</h3><p>Хлорын үнэр, амтыг бууруулж усыг сайжруулна.</p></article>
-<article><span>03</span><h3>Нарийн шүүлт</h3><p>Тохирох мембранаар жижиг хольцыг шүүнэ.</p></article>
-<article><span>04</span><h3>Арчилгаа</h3><p>Тогтмол үзлэг, хугацаандаа солих шүүлтүүрээр үр дүнгээ хадгална.</p></article>
-</div></section>
+        <section class="systems" id="systems">
+            <div class="systems-head">
+                <p class="section-label"><span>/</span> Брэндийн системүүд</p>
+                <h2>Итгэмжлэгдсэн<br><em>брэндүүд.</em></h2>
+            </div>
 
-<section class="wrap" id="contact"><div class="ct"><div class="rv"><p class="eyebrow">ЗАСВАР · ЗӨВЛӨГӨӨ</p><h2>Таны ус.<br><em>Бидний ажил.</em></h2>
-<div class="stats"><div><b data-n="12">0</b><span>жилийн туршлага</span></div><div><b data-n="4800">0</b><span>хэрэглэгч</span></div><div><b data-n="24">0</b><span>цагийн дотор очно</span></div></div></div>
-<form class="rv" id="f"><label>ТАНЫ НЭР</label><input required minlength="2" placeholder="Нэрээ бичнэ үү"><label>УТАС</label><input type="tel" required pattern="[0-9 +()-]{8,15}" placeholder="9911 2233"><label>ҮЙЛЧИЛГЭЭ</label><select><option>Засвар үйлчилгээ</option><option>Шүүлтүүр солих</option><option>Шинэ систем суурилуулах</option><option>Сэлбэг захиалах</option></select><br><button class="btn d" data-mag><span>Захиалга илгээх ↗</span></button></form></div></section>
+            <div class="brand-tabs" id="brandTabs" role="tablist" aria-label="Шүүлтүүрийн брэнд">
+                <button class="active" type="button" data-brand="all" role="tab" aria-selected="true">Бүгд</button>
+                <button type="button" data-brand="Pentair" role="tab" aria-selected="false">Pentair</button>
+                <button type="button" data-brand="iSpring" role="tab" aria-selected="false">iSpring</button>
+                <button type="button" data-brand="Aquasana" role="tab" aria-selected="false">Aquasana</button>
+                <button type="button" data-brand="BWT" role="tab" aria-selected="false">BWT</button>
+            </div>
 
-<footer><a class="footer-logo" href="#">тунгалаг<span>.</span></a><small><span>ЦЭВЭР УС · ЦЭНГЭГ АМЬДРАЛ</span><span>© 2026 ТУНГАЛАГ</span></small></footer>
-<div id="toast"></div>
-<div class="drawer-scrim" id="drawerScrim"></div>
-<aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Худалдан авах сагс">
-<div class="drawer-head"><div><p class="eyebrow">ТАНЫ СОНГОЛТ</p><h2>Сагс <span id="drawerCount">(0)</span></h2></div><button id="closeCart" type="button" aria-label="Сагс хаах">×</button></div>
-<ul class="drawer-items" id="cartItems"></ul>
-<div class="drawer-foot"><div class="subtotal"><span>Нийт дүн</span><strong id="cartTotal">0₮</strong></div><a class="checkout btn d" href="#contact">Захиалгаа үргэлжлүүлэх <span>↗</span></a><button class="clear-cart" id="clearCart" type="button">Сагс хоослох</button></div>
-</aside>
-<script src="tungalag.js"></script>
+            <div class="product-grid" id="productGrid">
+                <article class="product-card" data-brand="Pentair">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=900&q=86" alt="Pentair бүтэн гэрийн усны шүүлтүүр">
+                        <span>01</span>
+                    </div>
+                    <div class="product-copy">
+                        <p><span>Pentair</span><span>Гэрийн систем</span></p>
+                        <h3>Pentair OMNIFilter U25</h3>
+                        <div><strong>1,290,000₮</strong><button type="button" data-add="1" aria-label="Pentair OMNIFilter U25 сагсанд нэмэх">Сагсанд нэмэх <i>＋</i></button></div>
+                    </div>
+                </article>
+                <article class="product-card" data-brand="iSpring">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=900&q=86" alt="iSpring урвуу осмосын систем">
+                        <span>02</span>
+                    </div>
+                    <div class="product-copy">
+                        <p><span>iSpring</span><span>Ундны ус</span></p>
+                        <h3>iSpring RCC7AK 6-Step</h3>
+                        <div><strong>980,000₮</strong><button type="button" data-add="2" aria-label="iSpring RCC7AK сагсанд нэмэх">Сагсанд нэмэх <i>＋</i></button></div>
+                    </div>
+                </article>
+                <article class="product-card" data-brand="Aquasana">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=900&q=86" alt="Aquasana зуухны доод шүүлтүүр">
+                        <span>03</span>
+                    </div>
+                    <div class="product-copy">
+                        <p><span>Aquasana</span><span>Ундны ус</span></p>
+                        <h3>Aquasana SmartFlow 2-Stage</h3>
+                        <div><strong>760,000₮</strong><button type="button" data-add="3" aria-label="Aquasana SmartFlow сагсанд нэмэх">Сагсанд нэмэх <i>＋</i></button></div>
+                    </div>
+                </article>
+                <article class="product-card" data-brand="BWT">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1536939459926-301728717817?auto=format&fit=crop&w=900&q=86" alt="BWT кафе эсвэл оффисын шүүлтүүр">
+                        <span>04</span>
+                    </div>
+                    <div class="product-copy">
+                        <p><span>BWT</span><span>Оффис</span></p>
+                        <h3>BWT Mg2+ Office System</h3>
+                        <div><strong>1,450,000₮</strong><button type="button" data-add="4" aria-label="BWT Mg2 сагсанд нэмэх">Сагсанд нэмэх <i>＋</i></button></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="replacement" id="replacement">
+            <div class="replacement-copy">
+                <p class="section-label"><span>/</span> Шүүлтүүр солих сануулга</p>
+                <h2>Цэвэр усны<br>амралт <em>алдагүй.</em></h2>
+                <p>Шүүлтүүрээ суулгасан огноо, брэнд, солих давтамжийг бүртгүүлээрэй. Хугацаа дөхөхөөс 7–30 хоногийн өмнө танд сануулна.</p>
+                <div class="replacement-status" id="replacementStatus">
+                    <span>Санаамж</span>
+                    <strong>Төхөөрөмж бүртгэгдсэн байхгүй</strong>
+                </div>
+            </div>
+            <form class="replacement-form" id="replacementForm">
+                <label>
+                    <span>Брэнд болон загвар</span>
+                    <select id="filterName" required>
+                        <option value="">Сонгох</option>
+                        <option>Pentair OMNIFilter U25</option>
+                        <option>iSpring RCC7AK 6-Step</option>
+                        <option>Aquasana SmartFlow 2-Stage</option>
+                        <option>BWT Mg2+ Office System</option>
+                        <option>Бусад загвар</option>
+                    </select>
+                </label>
+                <label>
+                    <span>Суулгасан огноо</span>
+                    <input id="installedDate" type="date" required>
+                </label>
+                <div class="form-columns">
+                    <label>
+                        <span>Солих давтамж</span>
+                        <select id="replaceMonths">
+                            <option value="3">3 сар</option>
+                            <option value="6" selected>6 сар</option>
+                            <option value="9">9 сар</option>
+                            <option value="12">12 сар</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span>Өмнө сануулах</span>
+                        <select id="noticeDays">
+                            <option value="7" selected>7 хоног</option>
+                            <option value="14">14 хоног</option>
+                            <option value="30">30 хоног</option>
+                        </select>
+                    </label>
+                </div>
+                <button class="submit-button" type="submit"><span>Санаамж үүсгэх</span><i>↗</i></button>
+                <button class="notification-button" id="notificationButton" type="button">Хөтчийн мэдэгдэл идэвхжүүлэх</button>
+            </form>
+            <div class="reminder-list" id="reminderList"></div>
+        </section>
+
+        <section class="swap-service" id="swapService">
+            <div class="swap-image"></div>
+            <div class="swap-copy">
+                <p class="section-label"><span>/</span> Улаанбаатар хотод</p>
+                <h2>Хуучныг нь сольж,<br><em>шинээг нь тавьж өгье.</em></h2>
+                <p>Бид хуучин картриж, мембран болон шүүлтүүрийн хаалтны үзүүлэлтийг шалгаад таны системд зөв солих материалыг гэртээ очиж авна.</p>
+                <ul>
+                    <li><span>01</span> Хуучин шүүлтүүрийн загвар оношлох</li>
+                    <li><span>02</span> Зөв солих брэнд, картриж сонгох</li>
+                    <li><span>03</span> Сэлбэг солих, угааж турших</li>
+                    <li><span>04</span> Ажилласны дараах гарын авлага өгөх</li>
+                </ul>
+                <a class="submit-button" href="#contact"><span>Солих өдөр захиалах</span><i>↗</i></a>
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <p class="section-label"><span>/</span> Холбоо барих</p>
+            <h2>Таны усны суурьт<br><em>хамгийн зөв хариулт.</em></h2>
+            <div class="contact-grid">
+                <div class="contact-details">
+                    <p>Шүүлтүүр сонгох эсвэл солих талаар мэргэжлийн зөвлөгөө авч, өдөр тохиролцохыг хүсвэл нэр, утсаа үлдээнэ үү.</p>
+                    <a href="tel:+97699112233">+976 9911 2233 <i>↗</i></a>
+                    <a href="mailto:hello@tungalag.mn">hello@tungalag.mn <i>↗</i></a>
+                </div>
+                <form id="contactForm">
+                    <label><span>Таны нэр</span><input name="name" required minlength="2" placeholder="Нэрээ бичнэ үү"></label>
+                    <label><span>Утасны дугаар</span><input name="phone" type="tel" required pattern="[0-9]{8,15}" placeholder="9911 2233"></label>
+                    <label><span>Таны хэрэгцээ</span><select name="service"><option>Ундны усны систем сонгох</option><option>Шүүлтүүр солих</option><option>Гэрт суурилуулалт</option><option>Засвар, оношилгоо</option></select></label>
+                    <button class="submit-button" type="submit"><span>Холбоо барих хүсэлт илгээх</span><i>↗</i></button>
+                    <p id="contactMessage" role="status"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <a class="footer-brand" href="#">тунгалаг<span>.</span></a>
+        <p>Цэвэр ус · итгэлтэй үйлчилгээ</p>
+        <div><a href="#systems">Бүтээгдэхүүн</a><a href="#services">Үйлчилгээ</a><a href="#replacement">Сануулагч</a></div>
+        <small>© 2026 Тунгалаг</small>
+    </footer>
+
+    <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Захиалгын сагс">
+        <div class="cart-head">
+            <div><p><span>/</span> Таны сонголт</p><h2>Сагс <i id="cartCount">(0)</i></h2></div>
+            <button id="closeCart" type="button" aria-label="Сагс хаах">×</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-foot">
+            <div><span>Нийт дүн</span><strong id="cartTotal">0₮</strong></div>
+            <a href="#contact" id="checkoutButton">Захиалга үргэлжлүүлэх <span>↗</span></a>
+        </div>
+    </aside>
+    <div class="drawer-scrim" id="drawerScrim"></div>
+    <button class="floating-cart" id="floatingCart" type="button" aria-label="Сагс нээх"><span>Сагс</span><i id="floatingCount">0</i></button>
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="tungalag.js"></script>
 </body>
 </html>

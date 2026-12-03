@@ -1,41 +1,19 @@
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 const money = amount => new Intl.NumberFormat("mn-MN").format(amount) + "₮";
-const toast = message => {
-    const element = $("#toast");
-    element.textContent = message;
-    element.classList.add("s");
-    clearTimeout(toast.timer);
-    toast.timer = setTimeout(() => element.classList.remove("s"), 2600);
-};
-
-window.addEventListener("load", () => {
-    setTimeout(() => document.body.classList.add("hero-filled"), 450);
-});
 
 const products = [
-    { id: 1, cat: "home", type: "ГЭРИЙН СИСТЕМ", name: "Гэрийн үндсэн шүүлтүүр", price: 289000, image: "https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=700&q=82", tag: "ОНЦЛОХ" },
-    { id: 2, cat: "drink", type: "УНДНЫ УС", name: "Осмос ундны усны систем", price: 425000, image: "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=700&q=82", tag: "ШИНЭ" },
-    { id: 3, cat: "drink", type: "УС УУДАГ САВ", name: "Шүүлтүүртэй ус уудаг сав 1.5л", price: 59000, image: "https://images.unsplash.com/photo-1536939459926-301728717817?auto=format&fit=crop&w=700&q=82", tag: "" },
-    { id: 4, cat: "drink", type: "УС УУДАГ ХУРУУ САВ", name: "Шүүлтүүртэй ундны сав 600мл", price: 39000, image: "https://images.unsplash.com/photo-1536939459926-301728717817?auto=format&fit=crop&w=700&q=82", tag: "ХЯМД" },
-    { id: 5, cat: "drink", type: "УНДНЫ УС", name: "Крантанд суурилуулах шүүгч", price: 79000, image: "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=700&q=82", tag: "" },
-    { id: 6, cat: "home", type: "ГАЛ ТОГООНЫ", name: "Гал тогооны усны шүүлтүүр", price: 179000, image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=82", tag: "" },
-    { id: 7, cat: "replacement", type: "СОЛИХ ШҮҮЛТҮҮР", name: "Нүүрсэн блок шүүлтүүр", price: 68000, image: "https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=700&q=82&sat=-35", tag: "" },
-    { id: 8, cat: "replacement", type: "СЭЛБЭГ", name: "Мембран, UV чийдэн иж бүрдэл", price: 119000, image: "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=700&q=82", tag: "" }
+    { id: 1, brand: "Pentair", name: "Pentair OMNIFilter U25", price: 1290000, image: "https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=900&q=86" },
+    { id: 2, brand: "iSpring", name: "iSpring RCC7AK 6-Step", price: 980000, image: "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=900&q=86" },
+    { id: 3, brand: "Aquasana", name: "Aquasana SmartFlow 2-Stage", price: 760000, image: "https://images.unsplash.com/photo-1564419320498-dc0f3114a0fe?auto=format&fit=crop&w=900&q=86" },
+    { id: 4, brand: "BWT", name: "BWT Mg2+ Office System", price: 1450000, image: "https://images.unsplash.com/photo-1536939459926-301728717817?auto=format&fit=crop&w=900&q=86" }
 ];
 
-const grid = $("#grid");
-const cartItems = $("#cartItems");
-const drawer = $("#cartDrawer");
-const drawerScrim = $("#drawerScrim");
-let category = "all";
-let query = "";
 let cart = [];
 let reminders = [];
-
 try {
-    const savedCart = JSON.parse(localStorage.getItem("tungalagCart") || "[]");
-    cart = savedCart.map(saved => {
+    const storedCart = JSON.parse(localStorage.getItem("tungalagCart") || "[]");
+    cart = storedCart.map(saved => {
         const product = products.find(item => item.id === saved.id);
         return product && Number.isInteger(saved.quantity) && saved.quantity > 0
             ? { ...product, quantity: saved.quantity }
@@ -44,27 +22,18 @@ try {
 } catch (error) {
     localStorage.removeItem("tungalagCart");
 }
+try {
+    reminders = JSON.parse(localStorage.getItem("tungalagReminders") || "[]");
+} catch (error) {
+    localStorage.removeItem("tungalagReminders");
+}
 
-function renderProducts() {
-    const visibleProducts = products.filter(product =>
-        (category === "all" || product.cat === category) &&
-        product.name.toLocaleLowerCase("mn").includes(query)
-    );
-
-    grid.innerHTML = visibleProducts.length ? visibleProducts.map((product, index) => `
-        <article class="pc" style="animation-delay:${index * 45}ms">
-            <div class="pv">
-                <img src="${product.image}" alt="${product.name}" loading="lazy">
-                ${product.tag ? `<span class="tg">${product.tag}</span>` : ""}
-            </div>
-            <small>${product.type}</small>
-            <h3>${product.name}</h3>
-            <div class="pr">
-                <span>${money(product.price)}</span>
-                <button class="add" data-id="${product.id}" aria-label="${product.name} сагсанд нэмэх">＋</button>
-            </div>
-        </article>
-    `).join("") : `<p class="no-results">Таны хайлтад тохирох бүтээгдэхүүн олдсонгүй.</p>`;
+function showToast(message) {
+    const toast = $("#toast");
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(showToast.timer);
+    showToast.timer = setTimeout(() => toast.classList.remove("show"), 2600);
 }
 
 function saveCart() {
@@ -76,55 +45,53 @@ function saveCart() {
 function renderCart() {
     const count = cart.reduce((total, item) => total + item.quantity, 0);
     const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-    $("#cn").textContent = count;
-    $("#drawerCount").textContent = `(${count})`;
+    $("#cartCount").textContent = `(${count})`;
+    $("#floatingCount").textContent = count;
     $("#cartTotal").textContent = money(total);
-
-    cartItems.innerHTML = cart.length ? cart.map(item => `
-        <li class="cart-line">
+    $("#cartItems").innerHTML = cart.length ? cart.map(item => `
+        <article class="cart-line">
             <img src="${item.image}" alt="">
             <div>
                 <h3>${item.name}</h3>
                 <p>${money(item.price)}</p>
-                <div class="quantity-control">
-                    <button type="button" data-quantity="-1" data-id="${item.id}" aria-label="Тоо ширхэг хасах">−</button>
+                <div class="cart-quantity">
+                    <button type="button" data-quantity="-1" data-id="${item.id}" aria-label="Хасах">−</button>
                     <span>${item.quantity}</span>
-                    <button type="button" data-quantity="1" data-id="${item.id}" aria-label="Тоо ширхэг нэмэх">+</button>
+                    <button type="button" data-quantity="1" data-id="${item.id}" aria-label="Нэмэх">+</button>
                 </div>
             </div>
             <strong>${money(item.price * item.quantity)}</strong>
-        </li>
-    `).join("") : `<li class="drawer-empty">Таны сагс хоосон байна.</li>`;
+        </article>
+    `).join("") : `<div class="cart-empty">Таны сагс хоосон байна.</div>`;
 }
 
 function openCart() {
-    drawer.classList.add("open");
-    drawerScrim.classList.add("open");
-    drawer.setAttribute("aria-hidden", "false");
+    $("#cartDrawer").classList.add("open");
+    $("#drawerScrim").classList.add("open");
+    $("#cartDrawer").setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
-    $("#closeCart").focus();
 }
 
 function closeCart() {
-    drawer.classList.remove("open");
-    drawerScrim.classList.remove("open");
-    drawer.setAttribute("aria-hidden", "true");
+    $("#cartDrawer").classList.remove("open");
+    $("#drawerScrim").classList.remove("open");
+    $("#cartDrawer").setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
 }
 
-grid.addEventListener("click", event => {
-    const button = event.target.closest("[data-id]");
+$("#productGrid").addEventListener("click", event => {
+    const button = event.target.closest("[data-add]");
     if (!button) return;
-    const product = products.find(item => item.id === Number(button.dataset.id));
+    const product = products.find(item => item.id === Number(button.dataset.add));
     const existing = cart.find(item => item.id === product.id);
     if (existing) existing.quantity += 1;
     else cart.push({ ...product, quantity: 1 });
     saveCart();
     renderCart();
-    toast(`${product.name} сагсанд нэмэгдлээ`);
+    showToast(`${product.name} сагсанд нэмэгдлээ`);
 });
 
-cartItems.addEventListener("click", event => {
+$("#cartItems").addEventListener("click", event => {
     const button = event.target.closest("[data-quantity]");
     if (!button) return;
     const item = cart.find(product => product.id === Number(button.dataset.id));
@@ -134,205 +101,196 @@ cartItems.addEventListener("click", event => {
     renderCart();
 });
 
-$("#tabs").addEventListener("click", event => {
-    const button = event.target.closest("button[data-c]");
-    if (!button) return;
-    category = button.dataset.c;
-    $$("#tabs button").forEach(tab => {
-        const active = tab === button;
-        tab.classList.toggle("on", active);
-        tab.setAttribute("aria-pressed", String(active));
-    });
-    renderProducts();
-});
-
-$("#productSearch").addEventListener("input", event => {
-    query = event.target.value.trim().toLocaleLowerCase("mn");
-    renderProducts();
-});
-
-$("#cb").addEventListener("click", openCart);
+$("#floatingCart").addEventListener("click", openCart);
 $("#closeCart").addEventListener("click", closeCart);
-drawerScrim.addEventListener("click", closeCart);
-$("#clearCart").addEventListener("click", () => {
-    cart = [];
-    saveCart();
-    renderCart();
-});
-$(".checkout").addEventListener("click", closeCart);
-document.addEventListener("keydown", event => {
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        $("#productSearch").focus();
-        $("#shop").scrollIntoView({ behavior: "smooth" });
-    }
-    if (event.key === "Escape") {
-        closeCart();
-        $("#mainNav").classList.remove("open");
-        $("#menuToggle").setAttribute("aria-expanded", "false");
-    }
+$("#drawerScrim").addEventListener("click", closeCart);
+$("#checkoutButton").addEventListener("click", closeCart);
+
+$("#brandTabs").addEventListener("click", event => {
+    const button = event.target.closest("[data-brand]");
+    if (!button) return;
+    $$("#brandTabs button").forEach(tab => {
+        const active = tab === button;
+        tab.classList.toggle("active", active);
+        tab.setAttribute("aria-selected", String(active));
+    });
+    $$("#productGrid .product-card").forEach(card => {
+        card.classList.toggle("hidden", button.dataset.brand !== "all" && card.dataset.brand !== button.dataset.brand);
+    });
 });
 
-$("#menuToggle").addEventListener("click", event => {
-    const button = event.currentTarget;
-    const expanded = button.getAttribute("aria-expanded") === "true";
-    button.setAttribute("aria-expanded", String(!expanded));
-    $("#mainNav").classList.toggle("open", !expanded);
+const menuButton = $("#menuButton");
+menuButton.addEventListener("click", () => {
+    const open = menuButton.getAttribute("aria-expanded") === "true";
+    menuButton.setAttribute("aria-expanded", String(!open));
+    $("#mainNavigation").classList.toggle("open", !open);
 });
-$("#mainNav").addEventListener("click", event => {
+$("#mainNavigation").addEventListener("click", event => {
     if (!event.target.closest("a")) return;
-    $("#mainNav").classList.remove("open");
-    $("#menuToggle").setAttribute("aria-expanded", "false");
+    $("#mainNavigation").classList.remove("open");
+    menuButton.setAttribute("aria-expanded", "false");
 });
 
-/* Filter replacement reminders */
-const REMINDER_KEY = "tungalagReminders";
-try {
-    reminders = JSON.parse(localStorage.getItem(REMINDER_KEY) || "[]");
-} catch (error) {
-    localStorage.removeItem(REMINDER_KEY);
+const topbar = $(".topbar");
+function updateTopbar() {
+    topbar.classList.toggle("scrolled", window.scrollY > 70);
 }
-const saveReminders = () => localStorage.setItem(REMINDER_KEY, JSON.stringify(reminders));
-const formatDate = date =>
-    `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, "0")}.${String(date.getDate()).padStart(2, "0")}`;
+window.addEventListener("scroll", updateTopbar, { passive: true });
+updateTopbar();
 
-function getReminderStatus(reminder) {
+function animateLoading() {
+    const count = $("#loadingCount");
+    const startedAt = performance.now();
+    const duration = 1250;
+    const tick = now => {
+        const progress = Math.min((now - startedAt) / duration, 1);
+        count.textContent = Math.round(progress * 100);
+        if (progress < 1) requestAnimationFrame(tick);
+        else setTimeout(() => $("#loadingScreen").classList.add("done"), 180);
+    };
+    requestAnimationFrame(tick);
+}
+animateLoading();
+
+const counterObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const element = entry.target;
+        const target = Number(element.dataset.count);
+        const startedAt = performance.now();
+        const animate = now => {
+            const progress = Math.min((now - startedAt) / 1200, 1);
+            element.textContent = Math.round(target * (1 - Math.pow(1 - progress, 3))).toLocaleString("mn-MN");
+            if (progress < 1) requestAnimationFrame(animate);
+        };
+        requestAnimationFrame(animate);
+        counterObserver.unobserve(element);
+    });
+}, { threshold: 0.6 });
+$$("[data-count]").forEach(element => counterObserver.observe(element));
+
+const saveReminders = () => localStorage.setItem("tungalagReminders", JSON.stringify(reminders));
+const dateText = date => `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, "0")}.${String(date.getDate()).padStart(2, "0")}`;
+
+function reminderInfo(reminder) {
     const installed = new Date(`${reminder.date}T00:00:00`);
     const due = new Date(installed);
     due.setMonth(due.getMonth() + reminder.months);
-    const daysLeft = Math.ceil((due - new Date()) / 864e5);
-    const totalDays = Math.max(1, (due - installed) / 864e5);
-    const progress = Math.min(100, Math.max(0, (1 - daysLeft / totalDays) * 100));
-    const status = daysLeft < 0 ? "over" : daysLeft <= reminder.notice ? "soon" : "ok";
-    return { due, daysLeft, progress, status };
+    const left = Math.ceil((due - new Date()) / 864e5);
+    const urgent = left <= reminder.notice;
+    return { due, left, urgent };
 }
 
 function renderReminders() {
-    $("#rl").innerHTML = reminders.length ? reminders.map(reminder => {
-        const info = getReminderStatus(reminder);
-        const message = info.status === "over"
-            ? `${-info.daysLeft} хоногоор хэтэрсэн — солих шаардлагатай`
-            : info.status === "soon"
-                ? `Солих хугацаа дөхөж байна — ${info.daysLeft} хоног үлдсэн`
-                : `${info.daysLeft} хоног үлдсэн`;
-        return `<article class="ri ${info.status}">
-            <span class="chip">${message}</span>
-            <h3>${reminder.name}</h3>
-            <p>Суулгасан: ${formatDate(new Date(`${reminder.date}T00:00:00`))} · Солих: <b>${formatDate(info.due)}</b> · ${reminder.months} сар тутам</p>
-            <div class="pg"><i style="width:${info.progress}%"></i></div>
-            <div class="ra">${info.status !== "ok" ? `<a href="#shop" data-go="replacement">Сэлбэг үзэх</a>` : ""}
-                <button type="button" data-del="${reminder.id}">Устгах</button></div>
+    const list = $("#reminderList");
+    list.innerHTML = reminders.length ? reminders.map(reminder => {
+        const info = reminderInfo(reminder);
+        const message = info.left < 0
+            ? `Солих огноо ${-info.left} хоногоор хэтэрсэн`
+            : info.urgent
+                ? `Солиход ${info.left} хоног үлдлээ`
+                : `${info.left} хоног үлдлээ`;
+        return `<article class="reminder-card">
+            <div><h3>${reminder.name}</h3><p>${message} · ${dateText(info.due)} ${reminder.months}-сарын солилт</p></div>
+            <button type="button" data-remove="${reminder.id}">Устгах</button>
         </article>`;
-    }).join("") : `<div class="empty">Сануулга алга байна. Шүүлтүүрийнхээ мэдээллийг оруулж нэмнэ үү.</div>`;
+    }).join("") : "";
 
-    const urgent = reminders.map(reminder => ({ reminder, info: getReminderStatus(reminder) }))
-        .filter(item => item.info.status !== "ok");
-    const alertBox = $("#al");
-    if (urgent.length && !sessionStorage.getItem("alx")) {
-        const { reminder, info } = urgent.sort((a, b) => a.info.daysLeft - b.info.daysLeft)[0];
-        $("#alt").textContent = info.status === "over"
-            ? `${reminder.name} солих хугацаа хэтэрсэн байна.`
-            : `${reminder.name} солиход ${info.daysLeft} хоног үлдлээ.`;
-        alertBox.classList.add("show");
+    if (reminders.length) {
+        const soonest = reminders
+            .map(reminder => ({ reminder, info: reminderInfo(reminder) }))
+            .sort((a, b) => a.info.left - b.info.left)[0];
+        $("#replacementStatus").innerHTML = `
+            <span>Санаамж</span>
+            <strong>${soonest.reminder.name} — ${soonest.info.left < 0 ? "солих огноо хэтэрсэн" : `${soonest.info.left} хоног үлдсэн`}</strong>
+        `;
     } else {
-        alertBox.classList.remove("show");
+        $("#replacementStatus").innerHTML = `<span>Санаамж</span><strong>Төхөөрөмж бүртгэгдсэн байхгүй</strong>`;
     }
-    return urgent;
+
+    return reminders
+        .map(reminder => ({ reminder, info: reminderInfo(reminder) }))
+        .filter(item => item.info.urgent);
 }
 
-function notifyUrgent(urgent) {
-    if (!("Notification" in window) || Notification.permission !== "granted" || !urgent.length) return;
-    const today = new Date().toDateString();
-    if (localStorage.getItem("tungalagNotified") === today) return;
-    localStorage.setItem("tungalagNotified", today);
-    urgent.forEach(({ reminder, info }) => new Notification("Тунгалаг — шүүлтүүр солих сануулга", {
-        body: `${reminder.name}: ${info.daysLeft < 0 ? "солих хугацаа хэтэрсэн" : `${info.daysLeft} хоногийн дараа солино`}`
-    }));
-}
-
-$("#rd").value = new Date().toISOString().slice(0, 10);
-$("#rd").max = $("#rd").value;
-$("#rf").addEventListener("submit", event => {
+const today = new Date().toISOString().slice(0, 10);
+$("#installedDate").value = today;
+$("#installedDate").max = today;
+$("#replacementForm").addEventListener("submit", event => {
     event.preventDefault();
-    const date = $("#rd").value;
-    if (new Date(`${date}T00:00:00`) > new Date()) {
-        $("#rd").setCustomValidity("Ирээдүйн огноо сонгох боломжгүй.");
-        $("#rd").reportValidity();
+    const date = $("#installedDate").value;
+    const name = $("#filterName").value;
+    if (!name) {
+        $("#filterName").reportValidity();
         return;
     }
-    $("#rd").setCustomValidity("");
+    if (!date || new Date(`${date}T00:00:00`) > new Date()) {
+        $("#installedDate").setCustomValidity("Ирээдүйн огноо сонгох боломжгүй.");
+        $("#installedDate").reportValidity();
+        return;
+    }
+    $("#installedDate").setCustomValidity("");
     reminders.push({
         id: Date.now(),
-        name: $("#rn").value,
+        name,
         date,
-        months: Number($("#rm").value),
-        notice: Number($("#rb").value)
+        months: Number($("#replaceMonths").value),
+        notice: Number($("#noticeDays").value)
     });
     saveReminders();
-    sessionStorage.removeItem("alx");
-    notifyUrgent(renderReminders());
-    toast("Шүүлтүүр солих сануулга нэмэгдлээ.");
+    renderReminders();
+    showToast("Шүүлтүүр солих санаамж үүсгэлээ.");
 });
-$("#rd").addEventListener("input", event => event.currentTarget.setCustomValidity(""));
-$("#rl").addEventListener("click", event => {
-    const removeButton = event.target.closest("[data-del]");
-    if (removeButton) {
-        reminders = reminders.filter(item => item.id !== Number(removeButton.dataset.del));
-        saveReminders();
-        renderReminders();
-        return;
-    }
-    const spareLink = event.target.closest("[data-go]");
-    if (spareLink) {
-        category = spareLink.dataset.go;
-        $$("#tabs button").forEach(button => {
-            const active = button.dataset.c === category;
-            button.classList.toggle("on", active);
-            button.setAttribute("aria-pressed", String(active));
-        });
-        renderProducts();
-    }
+$("#installedDate").addEventListener("input", event => event.currentTarget.setCustomValidity(""));
+$("#reminderList").addEventListener("click", event => {
+    const button = event.target.closest("[data-remove]");
+    if (!button) return;
+    reminders = reminders.filter(reminder => reminder.id !== Number(button.dataset.remove));
+    saveReminders();
+    renderReminders();
 });
-$("#alx").addEventListener("click", () => {
-    sessionStorage.setItem("alx", "1");
-    $("#al").classList.remove("show");
-});
-$("#nt").addEventListener("click", async () => {
+
+$("#notificationButton").addEventListener("click", async () => {
     if (!("Notification" in window)) {
-        toast("Таны хөтөч мэдэгдэл дэмжихгүй байна.");
+        showToast("Таны хөтөч мэдэгдэл дэмжихгүй байна.");
         return;
     }
     const permission = await Notification.requestPermission();
-    toast(permission === "granted" ? "Хөтчийн мэдэгдэл асаалаа." : "Мэдэгдэл зөвшөөрөгдсөнгүй.");
-    if (permission === "granted") notifyUrgent(renderReminders());
+    showToast(permission === "granted" ? "Хөтчийн мэдэгдэл идэвхжлээ." : "Мэдэгдэл зөвшөөрөгдсөнгүй.");
+    if (permission === "granted") sendReminderNotifications();
 });
-notifyUrgent(renderReminders());
 
-$("#f").addEventListener("submit", event => {
+function sendReminderNotifications() {
+    if (!("Notification" in window) || Notification.permission !== "granted") return;
+    const urgent = reminders
+        .map(reminder => ({ reminder, info: reminderInfo(reminder) }))
+        .filter(item => item.info.urgent);
+    if (!urgent.length) return;
+    const todayKey = new Date().toISOString().slice(0, 10);
+    if (localStorage.getItem("tungalagNotified") === todayKey) return;
+    localStorage.setItem("tungalagNotified", todayKey);
+    urgent.forEach(({ reminder, info }) => {
+        new Notification("Шүүлтүүр солих сануулга", {
+            body: `${reminder.name}: ${info.left < 0 ? "солих огноо хэтэрсэн" : `${info.left} хоног үлдлээ`}`
+        });
+    });
+}
+
+$("#contactForm").addEventListener("submit", event => {
     event.preventDefault();
     if (!event.currentTarget.reportValidity()) return;
-    toast("Баярлалаа! Тун удахгүй тантай холбогдоно.");
+    $("#contactMessage").textContent = "Таны хүсэлт амжилттай илгээгдлээ. Бид удахгүй холбогдоно.";
     event.currentTarget.reset();
 });
 
-const revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("in");
-        entry.target.querySelectorAll("[data-n]").forEach(element => {
-            const target = Number(element.dataset.n);
-            const startedAt = performance.now();
-            const animate = now => {
-                const progress = Math.min((now - startedAt) / 1200, 1);
-                element.textContent = Math.round(target * (1 - Math.pow(1 - progress, 4))) + "+";
-                if (progress < 1) requestAnimationFrame(animate);
-            };
-            requestAnimationFrame(animate);
-        });
-        revealObserver.unobserve(entry.target);
-    });
-}, { threshold: 0.15 });
-$$(".rv").forEach(element => revealObserver.observe(element));
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeCart();
+        $("#mainNavigation").classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+    }
+});
 
-renderProducts();
 renderCart();
+renderReminders();
+sendReminderNotifications();
